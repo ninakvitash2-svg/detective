@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEME DETECTIVE — Цифрове детективне агентство</title>
+<style>
+:root{
+  --bg:#090d1a;
+  --panel:#131b30;
+  --panel-alt:#1a2542;
+  --border:#34466b;
+  --cyan:#64e6df;
+  --pink:#ff78b7;
+  --gold:#ffd66b;
+  --green:#32d296;
+  --red:#ff5c7c;
+  --text:#edf3ff;
+  --muted:#9fb0cf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#14213d 0%,var(--bg) 60%);
+  color:var(--text);
+  font-family:'Segoe UI',Roboto,Arial,sans-serif;
+  line-height:1.6;
+}
+header{
+  padding:55px 20px 45px;
+  text-align:center;
+  background:linear-gradient(135deg,#13284b 0%,#2d1842 55%,#12233f 100%);
+  border-bottom:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(100,230,223,0.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(100,230,223,0.05) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.agency-tag{
+  display:inline-block;
+  padding:6px 14px;
+  border:1px solid var(--cyan);
+  border-radius:999px;
+  color:var(--cyan);
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:700;
+  background:rgba(100,230,223,0.08);
+}
+header h1{
+  font-size:clamp(36px,6.5vw,70px);
+  margin:14px 0 6px;
+  color:var(--cyan);
+  text-shadow:0 0 25px rgba(100,230,223,0.35);
+}
+header h2{
+  color:var(--pink);
+  margin:0 0 12px;
+  font-size:clamp(20px,3vw,28px);
+}
+header p{
+  color:#cbd7ee;
+  font-size:17px;
+  max-width:680px;
+  margin:0 auto 22px;
+}
+.hud-bar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(11,17,33,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:10px 18px;
+}
+.hud-inner{
+  max-width:1120px;
+  margin:auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+nav a{
+  color:var(--cyan);
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  transition:0.2s;
+}
+nav a:hover{
+  background:rgba(255,120,183,0.15);
+  color:var(--pink);
+}
+.hud-stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:13px;
+}
+.stat-pill{
+  background:var(--panel-alt);
+  border:1px solid var(--border);
+  padding:5px 11px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.stat-pill b{color:var(--gold)}
+main{max-width:1120px;margin:auto;padding:24px}
+section{margin:52px 0}
+h2.sec-title{
+  color:var(--cyan);
+  font-size:28px;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+h3{color:var(--pink);margin-top:0}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:16px;
+  margin:15px 0;
+  box-shadow:0 10px 28px rgba(0,0,0,0.28);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:18px;
+}
+button{
+  background:var(--cyan);
+  color:#08121e;
+  border:0;
+  border-radius:10px;
+  padding:11px 17px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.2s;
+}
+button:hover:not(:disabled){
+  background:var(--pink);
+  color:#fff;
+  transform:translateY(-1px);
+}
+button:disabled{
+  opacity:0.45;
+  cursor:not-allowed;
+}
+button.secondary{
+  background:var(--panel-alt);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+button.secondary:hover:not(:disabled){
+  border-color:var(--cyan);
+  background:#233256;
+}
+.case-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  transition:border-color 0.25s;
+}
+.case-card.solved{
+  border-color:var(--green);
+}
+.case-status{
+  position:absolute;
+  top:14px;
+  right:14px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+.status-classified{
+  background:rgba(255,92,124,0.18);
+  color:var(--red);
+  border:1px solid var(--red);
+}
+.status-solved{
+  background:rgba(50,210,150,0.18);
+  color:var(--green);
+  border:1px solid var(--green);
+}
+.meme-preview{
+  min-height:145px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#1d2e50,#391d47);
+  border-radius:12px;
+  margin-bottom:14px;
+  padding:12px;
+  border:1px solid rgba(100,230,223,0.2);
+}
+.meme-emoji{font-size:56px;line-height:1.1}
+.meme-caption-tag{
+  margin-top:8px;
+  font-size:12px;
+  color:var(--gold);
+  font-family:monospace;
+  background:rgba(0,0,0,0.35);
+  padding:3px 8px;
+  border-radius:6px;
+}
+.solved-dossier{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--border);
+  font-size:14px;
+}
+
+/* Modal Investigation Lab */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(4,8,18,0.86);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+  background:var(--panel);
+  border:1px solid var(--cyan);
+  border-radius:18px;
+  max-width:780px;
+  width:100%;
+  max-height:92vh;
+  overflow-y:auto;
+  padding:24px;
+  box-shadow:0 0 40px rgba(100,230,223,0.2);
+}
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+  margin-bottom:16px;
+}
+.evidence-board{
+  position:relative;
+  background:radial-gradient(circle,#1e2e52 0%,#10182b 100%);
+  border:2px dashed var(--cyan);
+  border-radius:14px;
+  min-height:230px;
+  margin:14px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.board-art{
+  text-align:center;
+  pointer-events:none;
+  user-select:none;
+}
+.board-art .big-icon{font-size:76px}
+.board-art .art-label{
+  font-family:monospace;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:6px;
+}
+.hotspot{
+  position:absolute;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:rgba(255,214,107,0.22);
+  border:2px solid var(--gold);
+  color:var(--gold);
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  padding:0;
+  margin:0;
+  animation:pulse 1.8s infinite;
+}
+.hotspot.found{
+  background:var(--green);
+  border-color:#fff;
+  color:#071510;
+  animation:none;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,214,107,0.6)}
+  70%{box-shadow:0 0 0 12px rgba(255,214,107,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,214,107,0)}
+}
+.clue-log{
+  background:#0c1324;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0;
+}
+.clue-item{
+  padding:6px 0;
+  border-bottom:1px solid rgba(52,70,107,0.45);
+  font-size:14px;
+}
+.clue-item:last-child{border-bottom:0}
+.decode-box{
+  background:rgba(100,230,223,0.06);
+  border:1px solid var(--cyan);
+  border-radius:12px;
+  padding:16px;
+  margin-top:16px;
+}
+
+/* Game Levels */
+.level-tabs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+  margin-bottom:18px;
+}
+.level-tab{
+  background:var(--panel-alt);
+  border:1px solid var(--border);
+  color:var(--text);
+  text-align:left;
+  padding:12px 14px;
+  border-radius:12px;
+}
+.level-tab.active{
+  border-color:var(--cyan);
+  background:rgba(100,230,223,0.14);
+}
+.level-tab.completed{
+  border-color:var(--green);
+}
+.level-tab small{
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+  margin-top:3px;
+}
+.game-status-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:#0d1528;
+  padding:10px 14px;
+  border-radius:10px;
+  margin-bottom:14px;
+  font-size:14px;
+}
+.option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#223152;
+  color:#fff;
+  margin:9px 0;
+  padding:13px 16px;
+  border:1px solid transparent;
+}
+.option:hover:not(:disabled){
+  background:#2f4470;
+  border-color:var(--cyan);
+}
+.correct{background:#1f6e4a!important;border-color:var(--green)!important}
+.wrong{background:#872b4c!important;border-color:var(--red)!important}
+#feedback{
+  min-height:48px;
+  color:var(--gold);
+  font-weight:600;
+  margin:10px 0;
+}
+.hint-box{
+  background:rgba(255,214,107,0.1);
+  border-left:3px solid var(--gold);
+  padding:10px 14px;
+  border-radius:6px;
+  margin:10px 0;
+  font-size:14px;
+  color:#ffe7a3;
+}
+
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin:7px 0 12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#0a1222;
+  color:#fff;
+  font-size:15px;
+}
+textarea{min-height:85px}
+.muted{color:var(--muted)}
+.timeline{border-left:3px solid var(--cyan);padding-left:20px}
+.timeline div{margin:20px 0}
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="agency-tag">ЦИФРОВЕ ДЕТЕКТИВНЕ АГЕНТСТВО · ВІДДІЛ ФОЛЬКЛОРИСТИКИ</span>
+  <h1>🕵️ MEME DETECTIVE</h1>
+  <h2>Хто створив цей мем?</h2>
+  <p>Проводь криміналістичний огляд артефактів, шукай приховані докази на зображеннях, проходь 4 рівні підготовки та формуй власний реєстр цифрового фольклору.</p>
+  <button onclick="document.getElementById('archive').scrollIntoView()">Відкрити архів справ →</button>
+</header>
+
+<div class="hud-bar">
+  <div class="hud-inner">
+    <nav>
+      <a href="#about">Про проєкт</a>
+      <a href="#archive">Архів справ</a>
+      <a href="#game">4 Рівні гри</a>
+      <a href="#analysis">Аналіз</a>
+      <a href="#tools">Інструменти</a>
+      <a href="#myarchive">Мій архів</a>
+    </nav>
+    <div class="hud-stats">
+      <div class="stat-pill">🎖️ Звання: <b id="hud-rank">Стажер</b></div>
+      <div class="stat-pill">⭐ Досвід: <b id="hud-xp">0 XP</b></div>
+      <div class="stat-pill">📂 Справи: <b id="hud-cases">0 / 6</b></div>
+      <div class="stat-pill">🏆 Рівні: <b id="hud-levels">0 / 4</b></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section id="about">
+  <h2 class="sec-title">📁 Проєкт: MEME DETECTIVE</h2>
+  <div class="card">
+    <p>Інтернет-меми — це сучасна форма цифрового фольклору. Вони поширюються між користувачами, мутують, набувають нових сенсів і фіксують культурні настрої епохи.</p>
+    <p>На відміну від звичайного перегляду стрічки, робота мемознавця-детектива вимагає перевірки <b>першоджерела</b>, аналізу <b>візуальних та текстових кодів</b> і фіксації <b>метаданих</b>.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>🔎 Етап 1: Огляд доказів</h3><p>Кожна справа в архіві засекречена. Щоб її розкрити, знайди 3 приховані деталі на знімку в лабораторії.</p></div>
+    <div class="card"><h3>🧩 Етап 2: Дешифрування</h3><p>Після збору доказів пройди контрольний тест на встановлення походження та семіотики мему.</p></div>
+    <div class="card"><h3>🏆 Етап 3: Атестація</h3><p>Пройди 4 рівні складності — від базового пошуку картинок до викриття маніпуляцій та фейків.</p></div>
+  </div>
+</section>
+
+<section id="archive">
+  <h2 class="sec-title">🗃️ Архів загадкових мемів (Інтерактивні розслідування)</h2>
+  <p class="muted">Справи мають статус <b>«ЗАСЕКРЕЧЕНО»</b>. Натисни «Провести розслідування», знайди всі зачіпки на артефакті та підтверди гіпотезу (+25 XP за кожну розкриту справу).</p>
+  <div class="grid" id="cases-grid"></div>
+</section>
+
+<section id="game">
+  <h2 class="sec-title">🎮 Детективна академія: 4 рівні складності</h2>
+  <p class="muted">Обери рівень підготовки. Кожен рівень містить унікальні кейси, обмежену кількість помилок (3 життя ❤️) та систему підказок.</p>
+
+  <div class="level-tabs" id="level-tabs"></div>
+
+  <div class="card">
+    <div class="game-status-row">
+      <div>Рівень: <b id="level-title" style="color:var(--cyan)"></b></div>
+      <div>Питання: <b id="q-progress">1 / 4</b></div>
+      <div>Життя: <b id="lives">❤️❤️❤️</b></div>
+      <div>Бали рівня: <b id="level-score" style="color:var(--gold)">0</b></div>
+    </div>
+
+    <h3 id="question" style="color:#fff;font-size:20px"></h3>
+    <div id="hint-area"></div>
+    <div id="answers"></div>
+    <div id="feedback"></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+      <button class="secondary" id="hint-btn" onclick="useHint()">💡 Підказка (-5 XP)</button>
+      <button id="next" onclick="nextQuestion()" disabled>Наступне запитання →</button>
+    </div>
+  </div>
+</section>
+
+<section id="analysis">
+  <h2 class="sec-title">🧠 Семіотичний та мультимодальний аналіз</h2>
+  <div class="grid">
+    <div class="card"><h3>🖼️ Візуальний рівень</h3><p>Композиція кадру, міміка, колірна гама, монтаж двох непов'язаних знімків.</p></div>
+    <div class="card"><h3>💬 Вербальний рівень</h3><p>Шрифти (наприклад, Impact або Comic Sans), навмисні помилки, сленг, шаблонні фрази.</p></div>
+    <div class="card"><h3>🌐 Прагматичний контекст</h3><p>Платформа походження (4chan, Reddit, Tumblr, TikTok), подія-тригер та цільова спільнота.</p></div>
+    <div class="card"><h3>🎭 Трансформація сенсу</h3><p>Як особиста чи побутова фотографія перетворюється на універсальну метафору.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-title">⏳ Еволюція форматів інтернет-фольклору</h2>
+  <div class="card timeline">
+    <div><b>2010–2013 · Епоха Advice Animals та класичних макросів</b><p>Жорсткі шаблони з білим текстом зверху і знизу, формування перших енциклопедій мемів.</p></div>
+    <div><b>2014–2017 · Кросплатформні ремікси та постиронія</b><p>Поєднання кадрів із різних медіа, абсурдний гумор та активна міграція між спільнотами.</p></div>
+    <div><b>2018–2021 · Відеомеми, аудіошаблони та локалізація</b><p>Звукові доріжки стають самостійним шаблоном для тисяч варіацій у коротких відео.</p></div>
+    <div><b>2022–2026 · Синтетичні меми та гіпершвидкі цикли</b><p>Використання генеративних інструментів, миттєва реакція на новини та необхідність цифрової верифікації.</p></div>
+  </div>
+</section>
+
+<section id="tools">
+  <h2 class="sec-title">🔍 Інструменти цифрового криміналіста</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Google Lens</h3>
+      <p>Зворотний пошук зображень для знаходження повних версій обрізаних кадрів та першоджерел.</p>
+      <a href="https://lens.google.com/" target="_blank" style="color:var(--cyan)">Відкрити інструмент ↗</a>
+    </div>
+    <div class="card">
+      <h3>TinEye</h3>
+      <p>Пошук точних візуальних збігів із можливістю сортування за найдавнішою датою індексації.</p>
+      <a href="https://tineye.com/" target="_blank" style="color:var(--cyan)">Відкрити інструмент ↗</a>
+    </div>
+    <div class="card">
+      <h3>Wayback Machine</h3>
+      <p>Перевірка видалених постів, старих форумів та початкового вигляду вебсторінок.</p>
+      <a href="https://web.archive.org/" target="_blank" style="color:var(--cyan)">Відкрити інструмент ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="myarchive">
+  <h2 class="sec-title">📚 Мій польовий журнал розслідувань</h2>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label>Назва досліджуваного мему</label>
+        <input id="name" placeholder="Наприклад: Peepo / Скептичний Фрай">
+      </div>
+      <div>
+        <label>Встановлене першоджерело (URL або опис)</label>
+        <input id="source" placeholder="Посилання на оригінал або назву фільму/посту">
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <label>Тип матеріалу</label>
+        <select id="type">
+          <option>Зображення / Макрос</option>
+          <option>Комбінований колаж</option>
+          <option>Відео / Аудіошаблон</option>
+          <option>Текстовий локальний мем</option>
+        </select>
+      </div>
+      <div>
+        <label>Інструмент, яким знайдено джерело</label>
+        <select id="toolUsed">
+          <option>Google Lens</option>
+          <option>TinEye</option>
+          <option>Wayback Machine</option>
+          <option>Know Your Meme / Архів спільноти</option>
+        </select>
+      </div>
+    </div>
+    <label>Семіотичний висновок (як змінилося значення?)</label>
+    <textarea id="meaning" placeholder="Опиши, що зображено в оригіналі та якого нового сенсу мем набув у мережі..."></textarea>
+    <button onclick="saveMeme()">Зафіксувати в журналі (+10 XP)</button>
+    <p id="saved" style="color:var(--green);font-weight:bold"></p>
+    <div id="myList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MEME DETECTIVE · Навчальний симулятор цифрової фольклористики та медіаграмотності
+</footer>
+
+<!-- Лабораторія розслідування справи -->
+<div class="modal-backdrop" id="lab-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <span style="color:var(--gold);font-size:12px;font-weight:700">ЛАБОРАТОРІЯ КРИМІНАЛІСТИКИ</span>
+        <h3 id="lab-title" style="margin:2px 0 0;color:var(--cyan)"></h3>
+      </div>
+      <button class="secondary" onclick="closeLab()">✕ Закрити</button>
+    </div>
+
+    <p id="lab-brief" class="muted" style="margin-top:0"></p>
+    <p style="font-size:14px"><b>Завдання 1:</b> Натисни на всі <b>3 маркери доказів (?)</b> на знімку нижче, щоб зібрати зачіпки.</p>
+
+    <div class="evidence-board" id="evidence-board">
+      <div class="board-art">
+        <div class="big-icon" id="lab-art-icon"></div>
+        <div class="art-label" id="lab-art-label"></div>
+      </div>
+    </div>
+
+    <div class="clue-log" id="clue-log">
+      <div class="muted" style="font-size:13px">Журнал знайдених доказів порожній. Дослідіть об'єкт вище.</div>
+    </div>
+
+    <div class="decode-box" id="decode-box" style="display:none">
+      <h4 style="margin:0 0 8px;color:var(--gold)">🔐 Завдання 2: Підтвердження висновку детектива</h4>
+      <p id="lab-question" style="margin:0 0 10px;font-weight:600"></p>
+      <div id="lab-options"></div>
+      <p id="lab-feedback" style="margin:10px 0 0;font-weight:600"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const CASES = [
+  {
+    id: "doge",
+    code: "Справа №001",
+    title: "Doge",
+    short: "Собака породи сіба-іну з кольоровими підписами.",
+    emoji: "🐕",
+    tag: "FILE: kabosu_2010.jpg",
+    brief: "У мережі масово поширюється фото здивованого собаки з фразами «such wow», «very mystery». Встановіть реальне походження знімка.",
+    clues: [
+      { x: 24, y: 32, title: "Погляд скоса", text: "Характерний вираз мордочки зі схрещеними лапами взято з особистого блогу японської виховательки Ацуко Сато (2010)." },
+      { x: 72, y: 28, title: "Шрифт Comic Sans", text: "Різнокольорові написи виконані шрифтом Comic Sans MS у розкиданому порядку без граматичного узгодження." },
+      { x: 50, y: 74, title: "Внутрішній монолог", text: "Текст передає потік думок собаки через підсилювачі «much», «so», «many» + іменник." }
+    ],
+    question: "Що є справжнім першоджерелом мему Doge?",
+    options: [
+      "Кадр із японського аніме 2012 року",
+      "Фотографія собаки Кабосу з особистого блогу її власниці у 2010 році",
+      "Реклама корму для тварин"
+    ],
+    correct: 1,
+    dossier: "Першоджерело — фото собаки Кабосу (авторка Ацуко Сато, 2010). Семіотика будується на поєднанні милого фото та навмисно ламаної англійської мови шрифтом Comic Sans."
+  },
+  {
+    id: "cat",
+    code: "Справа №002",
+    title: "Woman Yelling at a Cat",
+    short: "Емоційна суперечка жінки та розгубленого білого кота.",
+    emoji: "👩‍🦰⚡🐈",
+    tag: "COLLAGE: two_sources_2019",
+    brief: "Користувачі використовують двопанельний шаблон для ілюстрації абсурдних суперечок. Перевірте, чи зроблені ці фото в одному місці.",
+    clues: [
+      { x: 22, y: 45, title: "Ліва панель (ТБ-кадр)", text: "Кадр із реаліті-шоу «The Real Housewives of Beverly Hills» (2011), де Тейлор Армстронг плаче під час сварки." },
+      { x: 78, y: 42, title: "Права панель (Instagram)", text: "Фото кота на ім'я Smudge з Оттави (2018), який сидить за столом перед тарілкою з овочами." },
+      { x: 50, y: 76, title: "Ефект Кулєшова", text: "Поєднання двох непов'язаних знімків у 2019 році створило ілюзію діалогу між людьми та котом." }
+    ],
+    question: "Який прийом лежить в основі створення цього мему?",
+    options: [
+      "Постановка сцени спеціально для реклами ресторану",
+      "Монтаж двох незалежних зображень із різних років, що створює новий комічний сенс",
+      "Вирізка з одного комедійного фільму"
+    ],
+    correct: 1,
+    dossier: "Мем виник у 2019 році шляхом поєднання кадру з телешоу (2011) та фотографії кота Smudge (2018). Контраст істерики та байдужості створює комічний ефект."
+  },
+  {
+    id: "fine",
+    code: "Справа №003",
+    title: "This Is Fine",
+    short: "Пес у капелюсі спокійно п'є каву посеред пожежі.",
+    emoji: "🔥🐶☕",
+    tag: "COMIC: gunshow_648.png",
+    brief: "Зображення стало символом заперечення очевидних проблем. Знайдіть автора оригінального коміксу.",
+    clues: [
+      { x: 25, y: 30, title: "Стиль рисовки", text: "Характерна лінія належить американському художнику вебкоміксів KC Green." },
+      { x: 74, y: 35, title: "Серія Gunshow", text: "Це перші два кадри з шестипанельного випуску «On Fire» вебкоміксу Gunshow (січень 2013)." },
+      { x: 48, y: 75, title: "Вербальна іронія", text: "Фраза «This is fine» прямо суперечить візуальному ряду (полум'я навколо)." }
+    ],
+    question: "Звідки походить зображення «This Is Fine»?",
+    options: [
+      "Із вебкоміксу Gunshow художника KC Green (2013)",
+      "Із дитячої енциклопедії пожежної безпеки",
+      "Із мультсеріалу 1990-х років"
+    ],
+    correct: 0,
+    dossier: "Автор — KC Green (комікс Gunshow, 2013). У повному коміксі персонаж зрештою починає танути від спеки, але в мемі закріпилися саме перші два кадри як символ іронічного спокою."
+  },
+  {
+    id: "boyfriend",
+    code: "Справа №004",
+    title: "Distracted Boyfriend",
+    short: "Хлопець озирається на перехожу, тримаючи за руку свою дівчину.",
+    emoji: "👀🚶‍♀️😠",
+    tag: "STOCK: antonioguillem_2015",
+    brief: "Цей шаблон використовують для порівняння будь-яких двох ідей чи предметів. З'ясуйте природу фотографії.",
+    clues: [
+      { x: 26, y: 40, title: "Постановочне світло", text: "Професійна зйомка на вулиці Жирони (Іспанія), зроблена фотографом Антоніо Гільємом у 2015 році." },
+      { x: 75, y: 38, title: "Стоковий фотобанк", text: "Фото завантажене на Shutterstock із назвою про невірність для комерційних ілюстрацій." },
+      { x: 50, y: 75, title: "Маркування ролей", text: "У мемі кожен із трьох персонажів отримує текстову мітку, перетворюючи сцену на діаграму вибору." }
+    ],
+    question: "Чим був цей знімок до того, як став мемом у 2017 році?",
+    options: [
+      "Випадковим кадром папараці",
+      "Комерційною стоковою фотографією іспанського фотографа Антоніо Гільєма",
+      "Кадром із музичного кліпу"
+    ],
+    correct: 1,
+    dossier: "Стокова фотографія 2015 року (автор Antonio Guillem). Мем працює завдяки виразній мові тіла трьох персонажів, які легко читаються без слів."
+  },
+  {
+    id: "rickroll",
+    code: "Справа №005",
+    title: "Rickroll (Bait-and-Switch)",
+    short: "Маскування посилання під важливу новину чи секретний файл.",
+    emoji: "🕺🎤🔗",
+    tag: "VIDEO: dQw4w9WgXcQ_1987",
+    brief: "Один із найстаріших інтернет-розіграшів, що пережив десятки років. Дослідіть механізм його дії.",
+    clues: [
+      { x: 24, y: 35, title: "Кліп 1987 року", text: "Музичне відео Ріка Естлі «Never Gonna Give You Up» (1987) стало об'єктом несподіваного перенаправлення." },
+      { x: 74, y: 35, title: "Еволюція з Duckroll", text: "У 2007 році на форумі 4chan посилання на трейлер гри GTA IV підмінили кліпом Естлі." },
+      { x: 50, y: 74, title: "Механіка приманки", text: "Мем базується на порушенні очікувань користувача (bait-and-switch) при переході за посиланням." }
+    ],
+    question: "У чому полягає головна особливість мему Rickroll?",
+    options: [
+      "Це обов'язково чорно-біла картинка з текстом",
+      "Це пранк-перенаправлення за замаскованим посиланням на кліп Ріка Естлі",
+      "Це шаблон для наукових графіків"
+    ],
+    correct: 1,
+    dossier: "Феномен виник у 2007 році як розвиток жарту Duckroll. Це приклад поведінкового інтернет-фольклору, де гумор виникає в момент несподіваного переходу за посиланням."
+  },
+  {
+    id: "harold",
+    code: "Справа №006",
+    title: "Hide the Pain Harold",
+    short: "Літній чоловік із натягнутою усмішкою перед ноутбуком.",
+    emoji: "👴💻😬",
+    tag: "PORTRAIT: arato_andras_2011",
+    brief: "Усмішка героя здається одночасно ввічливою та сповненою прихованого смутку. Встановіть особу героя.",
+    clues: [
+      { x: 25, y: 38, title: "Мікроекспресія очей", text: "Нижня частина обличчя усміхається, тоді як погляд залишається напруженим і сумним." },
+      { x: 74, y: 38, title: "Реальна людина", text: "На фото — угорський інженер-електрик Андраш Арато, який погодився на стокову фотосесію у 2011 році." },
+      { x: 50, y: 74, title: "Прийняття образу", text: "Після хвилі мемів Андраш Арато публічно розкрив свою особу та виступив на TEDx про досвід життя у статусі мему." }
+    ],
+    question: "Хто зображений на мемі «Hide the Pain Harold»?",
+    options: [
+      "Вигаданий персонаж, згенерований нейромережею",
+      "Угорський інженер Андраш Арато зі стокової фотосесії",
+      "Відомий голлівудський актор комедій"
+    ],
+    correct: 1,
+    dossier: "Герой мему — угорський інженер Андраш Арато (стокові фото 2011 року). Мем демонструє, як інтернет-спільнота наділяє стоковий образ психологічним підтекстом."
+  }
+];
+
+const LEVELS = [
+  {
+    id: 0,
+    name: "Рівень 1 · Стажер",
+    desc: "Основи пошуку першоджерел та метаданих",
+    xpReward: 30,
+    questions: [
+      {
+        q: "Ви знайшли обрізаний мем без підписів. Який інструмент найкраще підійде для пошуку повного оригіналу?",
+        a: ["Google Lens або TinEye", "Звичайний текстовий пошук за датою", "Калькулятор роздільної здатності"],
+        c: 0,
+        hint: "Потрібен інструмент зворотного пошуку за візуальним збігом.",
+        e: "Зворотний пошук зображень дозволяє знайти необрізаний оригінал та сторінки його публікації."
+      },
+      {
+        q: "Що обов'язково потрібно зафіксувати під час архівації мему в науковому чи навчальному журналі?",
+        a: ["Тільки кількість вподобань", "URL-адресу, дату доступу, платформу та ймовірного автора", "Лише розмір файлу в кілобайтах"],
+        c: 1,
+        hint: "Подумайте про метадані, які дозволять перевірити джерело через рік.",
+        e: "Повні метадані (посилання, дата фіксації, контекст) забезпечують достовірність дослідження."
+      },
+      {
+        q: "Чому перший знайдений у пошуку результат не завжди є справжнім першоджерелом?",
+        a: ["Бо популярні репости часто індексуються вище за старий оригінал", "Бо пошуковики не показують старі картинки", "Бо всі меми створюються одночасно"],
+        c: 0,
+        hint: "Популярна копія на великому сайті має вищий рейтинг, ніж маловідомий блог.",
+        e: "Алгоритми пошуку часто піднімають популярні репости вище за маловідомий першопост."
+      },
+      {
+        q: "Як називається явище передачі та видозміни жартів, картинок і фраз користувачами в мережі?",
+        a: ["Цифровий інтернет-фольклор", "Академічна бібліографія", "Системне адміністрування"],
+        c: 0,
+        hint: "Це сучасний аналог народної творчості у цифровому середовищі.",
+        e: "Інтернет-фольклор охоплює колективну творчість, варіативність та анонімне поширення у мережі."
+      }
+    ]
+  },
+  {
+    id: 1,
+    name: "Рівень 2 · Слідчий",
+    desc: "Семіотичний та мультимодальний аналіз",
+    xpReward: 45,
+    questions: [
+      {
+        q: "У мемі «Woman Yelling at a Cat» поєднано два абсолютно різні фото. Як виникає новий комічний сенс?",
+        a: ["Завдяки візуальному контрасту емоцій та ілюзії діалогу між кадрами", "Завдяки однаковому фону на обох знімках", "Завдяки науковому тексту під фото"],
+        c: 0,
+        hint: "Зверніть увагу на вираз обличчя жінки та мордочку кота поруч.",
+        e: "Зіставлення контрастних емоцій створює ефект кумедної суперечки, якої насправді не було."
+      },
+      {
+        q: "Що досліджує мультимодальний аналіз мему?",
+        a: ["Взаємодію зображення, тексту, шрифту, композиції та культурного контексту", "Лише орфографічні помилки у підписі", "Тільки швидкість завантаження сторінки"],
+        c: 0,
+        hint: "«Мультимодальний» означає поєднання кількох знакових систем (модальностей).",
+        e: "Мем передає сенс одночасно через візуальні, вербальні та контекстуальні знаки."
+      },
+      {
+        q: "Чому в мемі «This Is Fine» слово «fine» (чудово) створює іронічний ефект?",
+        a: ["Воно прямо суперечить зображенню кімнати, охопленої вогнем", "Це слово написане іншою мовою", "Бо персонаж дивиться у вікно"],
+        c: 0,
+        hint: "Порівняйте зміст текстової репліки з тим, що відбувається навколо героя.",
+        e: "Когнітивний дисонанс між спокійною фразою та катастрофою навколо формує візуально-вербальну іронію."
+      },
+      {
+        q: "Яку функцію виконує текст на персонажах у мемі «Distracted Boyfriend»?",
+        a: ["Перетворює побутову сцену на універсальну метафору вибору між двома явищами", "Повідомляє справжні імена акторів", "Позначає місце зйомки в Іспанії"],
+        c: 0,
+        hint: "Підписи замінюють людей абстрактними поняттями (наприклад, «Сон» і «Новий серіал»).",
+        e: "Маркування персонажів переводить конкретний сюжет у площину абстрактної життєвої ситуації."
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: "Рівень 3 · Криміналіст",
+    desc: "Фактчекінг, архіви та викриття фейків",
+    xpReward: 60,
+    questions: [
+      {
+        q: "Ви перевіряєте мем, який нібито опублікували на форумі у 2012 році, але сторінка вже видалена. Що робити?",
+        a: ["Перевірити збережену копію URL у Wayback Machine", "Повірити скріншоту без перевірки", "Вигадати приблизну дату самостійно"],
+        c: 0,
+        hint: "Існує веб-архів, який зберігає знімки старих сайтів за роками.",
+        e: "Wayback Machine дозволяє переглянути архівні версії видалених вебсторінок і підтвердити дату."
+      },
+      {
+        q: "Користувач поширює скріншот «старого посту 2014 року», де згадуються події 2025 року. Який ваш висновок?",
+        a: ["Це анахронізм і підробка скріншота (інспектування коду або монтаж)", "Це доказ подорожі в часі", "Це офіційний архівний документ"],
+        c: 0,
+        hint: "Зіставте дату публікації з фактами, згаданими всередині тексту.",
+        e: "Невідповідність між датою публікації та змістом є головною ознакою сфабрикованого скріншота."
+      },
+      {
+        q: "Яка ознака може вказувати, що вірусне «історичне фото» для нового мему згенероване ШІ?",
+        a: ["Неприродна анатомія рук, спотворені написи на фоні та відсутність згадок у старих архівах", "Чорно-білий колір фотографії", "Наявність рамки навколо кадру"],
+        c: 0,
+        hint: "Зверніть увагу на дрібні фонові деталі та перевірку через TinEye.",
+        e: "Артефакти дрібних деталей та повна відсутність раніших копій у пошуку викривають синтетичне походження."
+      },
+      {
+        q: "У чому різниця між цитатою у мемі та реальною цитатою історичної особи?",
+        a: ["Меми часто приписують вигадані жартівливі фрази відомим людям для комічного контрасту", "Усі цитати в мемах перевірені академічними інститутами", "Історичні особи самі створювали інтернет-меми"],
+        c: 0,
+        hint: "Згадайте жартівливі картинки з підписами від імені Альберта Ейнштейна чи Тараса Шевченка.",
+        e: "Псевдоатрибуція (приписування вигаданої фрази авторитету) — поширений прийом інтернет-гумору."
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: "Рівень 4 · Головний детектив",
+    desc: "Комплексна експертиза складних кейсів",
+    xpReward: 80,
+    questions: [
+      {
+        q: "Кейс №401: Мем використовує кадр зі старого фільму, але накладає на нього сучасний сленг і звук із TikTok. Як класифікувати цей артефакт?",
+        a: ["Гібридний мультимодальний ремікс із переосмисленням контексту", "Оригінальний кіноархів без змін", "Текстовий анекдот"],
+        c: 0,
+        hint: "Тут поєднано візуальну цитату з минулого та сучасні аудіо-вербальні коди.",
+        e: "Сучасні меми часто поєднують архівні візуальні образи з актуальними звуковими та мовними маркерами."
+      },
+      {
+        q: "Кейс №402: Стокова фотографія 2015 року стала мемом у 2017, а у 2024 її використали в соціальній рекламі. Про що це свідчить?",
+        a: ["Про циклічність мему та його повернення з фольклору в офіційну комунікацію", "Про те, що автор видалив фото", "Про заборону використання стоків"],
+        c: 0,
+        hint: "Простежте шлях: комерція → народний інтернет-гумор → знову публічна комунікація.",
+        e: "Меми здатні проходити повний культурний цикл, перетворюючись на впізнаваний візуальний код для широкої аудиторії."
+      },
+      {
+        q: "Кейс №403: Чому локальний мем певної спільноти може бути абсолютно незрозумілим зовнішньому глядачеві?",
+        a: ["Бо для його декодування потрібен спільний культурний бекграунд (інтертекстуальність)", "Бо він написаний занадто дрібним шрифтом", "Бо в ньому немає кольорів"],
+        c: 0,
+        hint: "Без знання передісторії жарт втрачає прихований сенс.",
+        e: "Інтертекстуальність вимагає знання попередніх текстів, подій або внутрішніх правил спільноти."
+      },
+      {
+        q: "Кейс №404: Який алгоритм дій детектива є найбільш коректним при дослідженні нового вірусного мему?",
+        a: ["Збереження артефакту → зворотний пошук → перевірка дат у вебархіві → семіотичний аналіз", "Миттєвий репост без перевірки → видалення посилання", "Зміна тексту на картинці → вигадування автора"],
+        c: 0,
+        hint: "Поєднайте всі етапи: від фіксації доказів до інтерпретації.",
+        e: "Послідовність фіксації, верифікації джерела та аналізу знаків гарантує точність мемознавчого розслідування."
+      }
+    ]
+  }
+];
+
+let state = JSON.parse(localStorage.getItem("memeDetectiveState") || "null") || {
+  xp: 0,
+  solvedCases: [],
+  completedLevels: []
+};
+
+let activeLabCase = null;
+let foundClues = new Set();
+
+let currentLevelIdx = 0;
+let currentQIdx = 0;
+let levelScore = 0;
+let lives = 3;
+let answered = false;
+let hintUsed = false;
+
+function saveState(){
+  localStorage.setItem("memeDetectiveState", JSON.stringify(state));
+  updateHUD();
+}
+
+function getRank(xp){
+  if(xp >= 300) return "Легенда інтернет-фольклору";
+  if(xp >= 200) return "Головний детектив";
+  if(xp >= 120) return "Криміналіст мемів";
+  if(xp >= 50) return "Слідчий";
+  return "Стажер";
+}
+
+function updateHUD(){
+  document.getElementById("hud-xp").textContent = state.xp + " XP";
+  document.getElementById("hud-rank").textContent = getRank(state.xp);
+  document.getElementById("hud-cases").textContent = state.solvedCases.length + " / " + CASES.length;
+  document.getElementById("hud-levels").textContent = state.completedLevels.length + " / " + LEVELS.length;
+}
+
+/* RENDER CASES ARCHIVE */
+function renderCases(){
+  const grid = document.getElementById("cases-grid");
+  grid.innerHTML = "";
+  CASES.forEach(item => {
+    const isSolved = state.solvedCases.includes(item.id);
+    const card = document.createElement("div");
+    card.className = "card case-card" + (isSolved ? " solved" : "");
+    card.innerHTML = `
+      <span class="case-status ${isSolved ? "status-solved" : "status-classified"}">
+        ${isSolved ? "✓ РОЗКРИТО" : "🔒 ЗАСЕКРЕЧЕНО"}
+      </span>
+      <div>
+        <div class="meme-preview">
+          <div class="meme-emoji">${item.emoji}</div>
+          <div class="meme-caption-tag">${item.tag}</div>
+        </div>
+        <h3>${item.code} — ${item.title}</h3>
+        <p>${item.short}</p>
+      </div>
+      <div>
+        <button onclick="openLab('${item.id}')">
+          ${isSolved ? "🔎 Переглянути докази" : "🕵️ Провести розслідування"}
+        </button>
+        ${isSolved ? `<div class="solved-dossier"><b style="color:var(--green)">Висновок справи:</b> ${item.dossier}</div>` : ""}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* INVESTIGATION LAB MODAL */
+function openLab(caseId){
+  activeLabCase = CASES.find(c => c.id === caseId);
+  if(!activeLabCase) return;
+  const alreadySolved = state.solvedCases.includes(caseId);
+  foundClues = new Set(alreadySolved ? [0, 1, 2] : []);
+
+  document.getElementById("lab-title").textContent = `${activeLabCase.code}: ${activeLabCase.title}`;
+  document.getElementById("lab-brief").textContent = activeLabCase.brief;
+  document.getElementById("lab-art-icon").textContent = activeLabCase.emoji;
+  document.getElementById("lab-art-label").textContent = activeLabCase.tag;
+  document.getElementById("lab-feedback").textContent = "";
+
+  const board = document.getElementById("evidence-board");
+  board.querySelectorAll(".hotspot").forEach(h => h.remove());
+
+  activeLabCase.clues.forEach((clue, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "hotspot" + (foundClues.has(idx) ? " found" : "");
+    btn.style.left = clue.x + "%";
+    btn.style.top = clue.y + "%";
+    btn.textContent = foundClues.has(idx) ? "✓" : "?";
+    btn.title = "Дослідити деталь";
+    btn.onclick = () => inspectClue(idx, btn);
+    board.appendChild(btn);
+  });
+
+  renderClueLog();
+  renderDecodeStep();
+  document.getElementById("lab-modal").classList.add("open");
+}
+
+function closeLab(){
+  document.getElementById("lab-modal").classList.remove("open");
+}
+
+function inspectClue(idx, btn){
+  foundClues.add(idx);
+  btn.classList.add("found");
+  btn.textContent = "✓";
+  renderClueLog();
+  renderDecodeStep();
+}
+
+function renderClueLog(){
+  const log = document.getElementById("clue-log");
+  if(foundClues.size === 0){
+    log.innerHTML = `<div class="muted" style="font-size:13px">Знайдено доказів: 0 / 3. Натисніть на миготливі маркери «?» на схемі.</div>`;
+    return;
+  }
+  let html = `<div style="font-size:13px;color:var(--cyan);margin-bottom:6px"><b>Знайдено доказів: ${foundClues.size} / 3</b></div>`;
+  activeLabCase.clues.forEach((clue, idx) => {
+    if(foundClues.has(idx)){
+      html += `<div class="clue-item"><b>🔍 ${clue.title}:</b> ${clue.text}</div>`;
+    }
+  });
+  log.innerHTML = html;
+}
+
+function renderDecodeStep(){
+  const box = document.getElementById("decode-box");
+  if(foundClues.size < 3){
+    box.style.display = "none";
+    return;
+  }
+  box.style.display = "block";
+  document.getElementById("lab-question").textContent = activeLabCase.question;
+  const opts = document.getElementById("lab-options");
+  opts.innerHTML = "";
+  const alreadySolved = state.solvedCases.includes(activeLabCase.id);
+
+  activeLabCase.options.forEach((optText, i) => {
+    const b = document.createElement("button");
+    b.className = "option";
+    b.textContent = optText;
+    if(alreadySolved){
+      b.disabled = true;
+      if(i === activeLabCase.correct) b.classList.add("correct");
+    } else {
+      b.onclick = () => verifyCaseAnswer(i, b);
+    }
+    opts.appendChild(b);
+  });
+
+  if(alreadySolved){
+    document.getElementById("lab-feedback").innerHTML = `<span style="color:var(--green)">✓ Справу вже розкрито! Досьє додано до архіву.</span>`;
+  }
+}
+
+function verifyCaseAnswer(idx, btn){
+  const fb = document.getElementById("lab-feedback");
+  if(idx === activeLabCase.correct){
+    btn.classList.add("correct");
+    document.querySelectorAll("#lab-options .option").forEach(b => b.disabled = true);
+    if(!state.solvedCases.includes(activeLabCase.id)){
+      state.solvedCases.push(activeLabCase.id);
+      state.xp += 25;
+      saveState();
+      renderCases();
+    }
+    fb.innerHTML = `<span style="color:var(--green)">🎉 Справу розкрито! +25 XP. Гриф «ЗАСЕКРЕЧЕНО» знято!</span>`;
+  } else {
+    btn.classList.add("wrong");
+    btn.disabled = true;
+    fb.innerHTML = `<span style="color:var(--red)">✗ Гіпотеза не підтвердилась. Перечитайте зібрані докази вище та спробуйте інший варіант.</span>`;
+  }
+}
+
+/* 4-LEVEL ACADEMY GAME */
+function renderLevelTabs(){
+  const container = document.getElementById("level-tabs");
+  container.innerHTML = "";
+  LEVELS.forEach((lvl, idx) => {
+    const done = state.completedLevels.includes(lvl.id);
+    const btn = document.createElement("button");
+    btn.className = "level-tab" + (idx === currentLevelIdx ? " active" : "") + (done ? " completed" : "");
+    btn.innerHTML = `
+      <div>${done ? "✅ " : ""}${lvl.name}</div>
+      <small>${lvl.desc} (+${lvl.xpReward} XP)</small>
+    `;
+    btn.onclick = () => selectLevel(idx);
+    container.appendChild(btn);
+  });
+}
+
+function selectLevel(idx){
+  currentLevelIdx = idx;
+  currentQIdx = 0;
+  levelScore = 0;
+  lives = 3;
+  renderLevelTabs();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+  hintUsed = false;
+  const lvl = LEVELS[currentLevelIdx];
+  const qObj = lvl.questions[currentQIdx];
+
+  document.getElementById("level-title").textContent = lvl.name;
+  document.getElementById("q-progress").textContent = `${currentQIdx + 1} / ${lvl.questions.length}`;
+  document.getElementById("lives").textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+  document.getElementById("level-score").textContent = levelScore;
+  document.getElementById("question").textContent = qObj.q;
+  document.getElementById("hint-area").innerHTML = "";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("hint-btn").disabled = false;
+
+  const nextBtn = document.getElementById("next");
+  nextBtn.textContent = "Наступне запитання →";
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = true;
+
+  const ansBox = document.getElementById("answers");
+  ansBox.innerHTML = "";
+  qObj.a.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "option";
+    b.textContent = opt;
+    b.onclick = () => chooseAnswer(i, b);
+    ansBox.appendChild(b);
+  });
+}
+
+function useHint(){
+  if(hintUsed || answered) return;
+  hintUsed = true;
+  document.getElementById("hint-btn").disabled = true;
+  if(state.xp >= 5){
+    state.xp -= 5;
+    saveState();
+  }
+  const qObj = LEVELS[currentLevelIdx].questions[currentQIdx];
+  document.getElementById("hint-area").innerHTML = `<div class="hint-box">💡 <b>Підказка штабу:</b> ${qObj.hint}</div>`;
+}
+
+function chooseAnswer(i, btn){
+  if(answered) return;
+  answered = true;
+  document.getElementById("hint-btn").disabled = true;
+
+  const lvl = LEVELS[currentLevelIdx];
+  const qObj = lvl.questions[currentQIdx];
+  const buttons = document.querySelectorAll("#answers .option");
+
+  buttons.forEach((b, j) => {
+    b.disabled = true;
+    if(j === qObj.c) b.classList.add("correct");
+  });
+
+  if(i === qObj.c){
+    levelScore += 10;
+    document.getElementById("level-score").textContent = levelScore;
+    document.getElementById("feedback").innerHTML = `<span style="color:var(--green)">✓ Вірно!</span> ${qObj.e}`;
+  } else {
+    btn.classList.add("wrong");
+    lives--;
+    document.getElementById("lives").textContent = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(3 - Math.max(0, lives));
+    document.getElementById("feedback").innerHTML = `<span style="color:var(--red)">✗ Помилка!</span> ${qObj.e}`;
+  }
+
+  const nextBtn = document.getElementById("next");
+  nextBtn.disabled = false;
+
+  if(lives <= 0){
+    nextBtn.textContent = "Спробувати рівень заново ↺";
+    nextBtn.onclick = () => selectLevel(currentLevelIdx);
+    document.getElementById("feedback").innerHTML += `<br><span style="color:var(--red)">Усі життя вичерпано! Проаналізуй помилки та перезапусти рівень.</span>`;
+  }
+}
+
+function nextQuestion(){
+  const lvl = LEVELS[currentLevelIdx];
+  if(currentQIdx < lvl.questions.length - 1){
+    currentQIdx++;
+    renderQuestion();
+  } else {
+    finishLevel();
+  }
+}
+
+function finishLevel(){
+  const lvl = LEVELS[currentLevelIdx];
+  const ansBox = document.getElementById("answers");
+  ansBox.innerHTML = "";
+  document.getElementById("hint-area").innerHTML = "";
+  document.getElementById("hint-btn").disabled = true;
+
+  let bonusText = "";
+  if(!state.completedLevels.includes(lvl.id)){
+    state.completedLevels.push(lvl.id);
+    state.xp += lvl.xpReward;
+    saveState();
+    renderLevelTabs();
+    bonusText = ` Нараховано +${lvl.xpReward} XP!`;
+  }
+
+  document.getElementById("question").textContent = `🏆 ${lvl.name} успішно пройдено!`;
+  document.getElementById("feedback").innerHTML = `<span style="color:var(--green)">Результат рівня: ${levelScore} балів (залишилось життів: ${lives}).${bonusText}</span>`;
+
+  const nextBtn = document.getElementById("next");
+  if(currentLevelIdx < LEVELS.length - 1){
+    nextBtn.textContent = "Перейти на наступний рівень →";
+    nextBtn.onclick = () => selectLevel(currentLevelIdx + 1);
+  } else {
+    nextBtn.textContent = "Пройти рівень ще раз ↺";
+    nextBtn.onclick = () => selectLevel(currentLevelIdx);
+  }
+}
+
+/* PERSONAL ARCHIVE */
+function saveMeme(){
+  const name = document.getElementById("name").value.trim();
+  if(!name){
+    document.getElementById("saved").textContent = "⚠️ Введи назву мему для реєстрації!";
+    return;
+  }
+
+  const item = {
+    name,
+    source: document.getElementById("source").value.trim() || "Не вказано",
+    meaning: document.getElementById("meaning").value.trim() || "Опис відсутній",
+    type: document.getElementById("type").value,
+    toolUsed: document.getElementById("toolUsed").value,
+    date: new Date().toLocaleDateString("uk-UA")
+  };
+
+  const list = JSON.parse(localStorage.getItem("memeArchive") || "[]");
+  list.unshift(item);
+  localStorage.setItem("memeArchive", JSON.stringify(list));
+
+  state.xp += 10;
+  saveState();
+
+  document.getElementById("saved").textContent = "✓ Запис занесено до польового журналу (+10 XP)!";
+  document.getElementById("name").value = "";
+  document.getElementById("source").value = "";
+  document.getElementById("meaning").value = "";
+  showArchive();
+}
+
+function deleteArchiveItem(index){
+  const list = JSON.parse(localStorage.getItem("memeArchive") || "[]");
+  list.splice(index, 1);
+  localStorage.setItem("memeArchive", JSON.stringify(list));
+  showArchive();
+}
+
+function showArchive(){
+  const list = JSON.parse(localStorage.getItem("memeArchive") || "[]");
+  const box = document.getElementById("myList");
+  box.innerHTML = `<h3 style="margin-top:20px">Зареєстровані артефакти: ${list.length}</h3>`;
+
+  list.forEach((item, i) => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.style.background = "#0f172a";
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+        <h3 style="margin:0">${i + 1}. ${escapeHtml(item.name)}</h3>
+        <button class="secondary" style="padding:5px 10px;font-size:12px" onclick="deleteArchiveItem(${i})">Видалити</button>
+      </div>
+      <p style="margin:8px 0 4px;font-size:14px"><b>Тип:</b> ${escapeHtml(item.type)} · <b>Інструмент:</b> ${escapeHtml(item.toolUsed || "—")} · <b>Дата:</b> ${escapeHtml(item.date || "—")}</p>
+      <p style="margin:4px 0;font-size:14px"><b>Першоджерело:</b> ${escapeHtml(item.source)}</p>
+      <p style="margin:4px 0 0;font-size:14px"><b>Семіотичний аналіз:</b> ${escapeHtml(item.meaning)}</p>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+updateHUD();
+renderCases();
+renderLevelTabs();
+renderQuestion();
+showArchive();
+</script>
+</body>
+</html>
